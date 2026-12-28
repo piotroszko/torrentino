@@ -1,4 +1,5 @@
 import { health as fetchHealth, type Health } from "./api/generated/http";
+import { Alert, Card, FieldLabel, StatusBadge } from "./ui";
 import { createSignal, onSettled, Show } from "solid-js";
 
 async function getHealth(): Promise<Health> {
@@ -30,27 +31,34 @@ export function App() {
         <p class="lede">
           Your Rust API and SolidJS app are connected and ready for the product-specific work.
         </p>
-        <div class="service-card" aria-live="polite">
-          <span class="service-label">{health()?.appName ?? "Backend API"}</span>
-          <Show
-            when={health()}
-            fallback={
-              <span class="status pending">
-                <i />
-                {failed() ? "Offline" : "Checking"}
-              </span>
-            }
-          >
-            <span class="status">
-              <i />
-              Online
+        <Card
+          class="service-card"
+          title={
+            <FieldLabel
+              as="span"
+              label={health()?.appName ?? "Backend API"}
+              description="Application name configured with app.name."
+            />
+          }
+          action={
+            <span aria-live="polite">
+              <Show
+                when={health()}
+                fallback={
+                  <StatusBadge tone={failed() ? "danger" : "neutral"}>
+                    {failed() ? "Offline" : "Checking"}
+                  </StatusBadge>
+                }
+              >
+                <StatusBadge tone="success">Online</StatusBadge>
+              </Show>
             </span>
-          </Show>
-        </div>
+          }
+        />
         <Show when={failed()}>
-          <p class="hint">
+          <Alert tone="error" class="mt-4">
             Start the API with <code>make dev-backend</code>.
-          </p>
+          </Alert>
         </Show>
       </section>
       <footer>Rust · Axum · OpenAPI · SolidJS</footer>

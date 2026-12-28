@@ -2,8 +2,6 @@
 name = "torrentino-logger"
 edition.workspace = true
 version.workspace = true
-license = "GPL-3.0-only"
-readme = "README.md"
 keywords = ["logging", "low-latency"]
 categories = ["development-tools::debugging"]
 description = "Low-latency logging subsystem"

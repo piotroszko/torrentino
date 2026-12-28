@@ -1,6 +1,14 @@
-use axum::{Json, Router, extract::State, http::StatusCode, routing::get};
+use std::path::PathBuf;
+
+use axum::{
+    Json, Router,
+    extract::State,
+    http::StatusCode,
+    routing::{any, get},
+};
 use torrentino_config::{ConfigService, DEFAULT_CACHE_CAPACITY, DEFAULT_DEFINITIONS};
 use torrentino_logger::{Config as LogConfig, info};
+use tower_http::services::{ServeDir, ServeFile};
 use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};
 
@@ -45,15 +53,27 @@ fn openapi() -> utoipa::openapi::OpenApi {
     document
 }
 
-fn app(state: AppState) -> Router {
+fn app(state: AppState, static_dir: Option<PathBuf>) -> Router {
     let (router, document) = api_router().split_for_parts();
-    router.with_state(state).route(
-        "/api/openapi.json",
-        get(move || {
-            let document = document.clone();
-            async move { Json(document) }
-        }),
-    )
+    let router = router
+        .with_state(state)
+        .route(
+            "/api/openapi.json",
+            get(move || {
+                let document = document.clone();
+                async move { Json(document) }
+            }),
+        )
+        .route("/api", any(|| async { StatusCode::NOT_FOUND }))
+        .route("/api/{*path}", any(|| async { StatusCode::NOT_FOUND }));
+    match static_dir {
+        Some(directory) => router.fallback_service(
+            ServeDir::new(&directory)
+                .append_index_html_on_directories(true)
+                .fallback(ServeFile::new(directory.join("index.html"))),
+        ),
+        None => router,
+    }
 }
 
 #[tokio::main]
@@ -82,6 +102,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let listener = tokio::net::TcpListener::bind(&address).await?;
     info!(Lifecycle, "API listening on http://{}", address);
-    axum::serve(listener, app(AppState { config })).await?;
+    let static_dir = std::env::var_os("STATIC_DIR").map(PathBuf::from);
+    axum::serve(listener, app(AppState { config }, static_dir)).await?;
     Ok(())
 }

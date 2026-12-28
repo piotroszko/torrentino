@@ -14,6 +14,7 @@
     "api:generate": "bun run scripts/generate-api.ts"
   },
   "dependencies": {
+    "@kobalte/core": "^2.1.1",
     "@solidjs/web": "^2.0.5",
     "solid-js": "^2.0.5"
   },

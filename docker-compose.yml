@@ -1,0 +1,26 @@
+name: torrentino
+
+services:
+  torrentino:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      BIND_ADDR: 0.0.0.0:8787
+      DATABASE_URL: sqlite:///data/torrentino.db?mode=rwc
+      STATIC_DIR: /app/static
+      SERVICE_FQDN_TORRENTINO_8787: /
+    expose:
+      - "8787"
+    volumes:
+      - torrentino-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  torrentino-data:
