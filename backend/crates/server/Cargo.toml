@@ -1,0 +1,24 @@
+[package]
+name = "torrentino-server"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[[bin]]
+name = "torrentino"
+path = "src/main.rs"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+torrentino-config = { path = "../config" }
+torrentino-logger = { path = "../logger" }
+torrentino-migration = { path = "../migration" }
+torrentino-storage = { path = "../storage" }
+
+[lints]
+workspace = true

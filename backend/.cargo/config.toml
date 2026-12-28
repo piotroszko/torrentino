@@ -1,0 +1,5 @@
+[alias]
+repo-check = "run --package torrentino-repo-check --"
+
+[env]
+TS_RS_EXPORT_DIR = { value = "../frontend/src/api/generated/ws", relative = true }

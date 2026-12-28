@@ -1,0 +1,18 @@
+[package]
+name = "torrentino-cache"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Cache abstraction and backend implementations"
+
+[dependencies]
+async-trait = { workspace = true }
+quick_cache = { workspace = true }
+torrentino-logger = { path = "../logger" }
+tokio = { workspace = true, features = ["sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["time"] }
+
+[lints]
+workspace = true

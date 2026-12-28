@@ -1,0 +1,9 @@
+[package]
+name = "torrentino-repo-check"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Clippy and source-policy checks for the Torrentino backend"
+
+[lints]
+workspace = true

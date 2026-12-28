@@ -1,0 +1,12 @@
+[package]
+name = "torrentino-storage"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "SeaORM SQLite connection layer"
+
+[dependencies]
+sea-orm = { workspace = true }
+
+[lints]
+workspace = true

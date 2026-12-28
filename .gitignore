@@ -1,0 +1,11 @@
+/backend/target/
+/backend/data/
+/backend/logs/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/openapi.json
+/frontend/src/api/generated/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store

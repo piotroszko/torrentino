@@ -1,0 +1,13 @@
+[package]
+name = "torrentino-migration"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "SeaORM migration runner for Torrentino"
+
+[dependencies]
+async-trait.workspace = true
+sea-orm-migration.workspace = true
+
+[lints]
+workspace = true

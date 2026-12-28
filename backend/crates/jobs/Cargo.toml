@@ -1,0 +1,12 @@
+[package]
+name = "torrentino-jobs"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Generic background job scheduling and serial worker primitives"
+
+[dependencies]
+tokio = { workspace = true, features = ["sync"] }
+
+[lints]
+workspace = true

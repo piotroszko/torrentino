@@ -1,0 +1,19 @@
+[package]
+name = "torrentino-config"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Database-backed runtime configuration for Torrentino"
+
+[dependencies]
+torrentino-cache = { path = "../cache" }
+sea-orm.workspace = true
+
+[dev-dependencies]
+torrentino-migration = { path = "../migration" }
+sea-orm-migration.workspace = true
+
+tokio = { workspace = true, features = ["macros"] }
+
+[lints]
+workspace = true
